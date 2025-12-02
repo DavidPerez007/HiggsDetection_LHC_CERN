@@ -8,3 +8,4 @@ jupyterlab
 xgboost
 lightgbm
 ipykernel
+flask

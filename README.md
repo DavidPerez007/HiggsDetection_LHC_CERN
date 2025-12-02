@@ -468,11 +468,7 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 ### **Machine Learning**
 - [XGBoost Documentation](https://xgboost.readthedocs.io/)
 - [Optuna Paper](https://arxiv.org/abs/1907.10902)
-- [SHAP Documentation](https://shap.readthedocs.io/)
-
-### **Kaggle Competition**
-- [Higgs Boson Challenge (2014)](https://www.kaggle.com/c/higgs-boson)
-- [AMS Metric Explanation](https://www.kaggle.com/c/higgs-boson/overview/evaluation)
+- [SHAP Documentation](https://shap.readthedocs.io/))
 
 ---
 
@@ -521,7 +517,6 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 ## 🙏 **Agradecimientos**
 
 - **CERN/ATLAS** por los datos simulados
-- **Kaggle** por la competencia Higgs Boson Challenge
 - **XGBoost Team** por la excelente herramienta
 - **Optuna** por la optimización bayesiana eficiente
 - **Comunidad de ML en Física de Partículas**

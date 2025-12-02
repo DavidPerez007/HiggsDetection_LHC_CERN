@@ -8,7 +8,7 @@ Proyecto de Machine Learning para clasificación de eventos de física de partí
 
 ---
 
-## 📊 **Dataset**
+## **Dataset**
 
 - **Eventos totales**: 26,277
   - **Señal (Higgs)**: 11,340 eventos (43.2%)
@@ -29,7 +29,7 @@ Proyecto de Machine Learning para clasificación de eventos de física de partí
 
 ---
 
-## 🚀 **Instalación**
+##  **Instalación**
 
 ### 1. Clonar el repositorio
 ```bash
@@ -69,7 +69,7 @@ pip install -r requirements.txt
 
 ---
 
-## 📁 **Estructura del Proyecto**
+##  **Estructura del Proyecto**
 
 ```
 Higgs/
@@ -120,7 +120,7 @@ Higgs/
 
 ---
 
-## 🎯 **Workflow del Proyecto**
+## **Workflow del Proyecto**
 
 ### **Fase 1: Exploración de Datos** (`01_data_understanding.ipynb`)
 - Carga y verificación del dataset
@@ -214,7 +214,7 @@ Higgs/
 
 ---
 
-## 📈 **Resultados**
+## **Resultados**
 
 ### **Baseline (Modelo Original)**
 ```
@@ -231,7 +231,7 @@ Features: 15
 
 ---
 
-## 🔧 **Uso**
+## **Uso**
 
 ### **Entrenamiento desde cero**
 
@@ -303,7 +303,7 @@ print(f"Mejor AUC: {study.best_value:.4f}")
 
 ---
 
-## 📊 **Métricas de Evaluación**
+## **Métricas de Evaluación**
 
 ### **AUC-ROC** (Area Under the Curve)
 - Rango: [0.5, 1.0]
@@ -328,7 +328,7 @@ print(f"Mejor AUC: {study.best_value:.4f}")
 
 ---
 
-## 🧠 **Feature Engineering**
+## **Feature Engineering**
 
 ### **Features básicas** (implementadas en `feature_engineering.py`)
 
@@ -366,7 +366,7 @@ def add_advanced_features(df):
 
 ---
 
-## 🔍 **Interpretabilidad**
+## **Interpretabilidad**
 
 ### **SHAP (SHapley Additive exPlanations)**
 
@@ -390,7 +390,7 @@ shap.summary_plot(shap_values, X, plot_type="bar")
 
 ---
 
-## 🛠️ **Configuración Avanzada**
+## **Configuración Avanzada**
 
 ### **Hiperparámetros XGBoost recomendados**
 
@@ -427,7 +427,7 @@ for fold, (train_idx, val_idx) in enumerate(skf.split(X, y)):
 
 ---
 
-## 🐛 **Troubleshooting**
+## **Troubleshooting**
 
 ### **Error: ModuleNotFoundError: No module named 'src'**
 ```python
@@ -458,7 +458,7 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 
 ---
 
-## 📚 **Referencias**
+## **Referencias**
 
 ### **Física**
 - [ATLAS Collaboration](https://atlas.cern/)
@@ -472,7 +472,7 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 
 ---
 
-## 🤝 **Contribuciones**
+## **Contribuciones**
 
 ¡Las contribuciones son bienvenidas! Para contribuir:
 
@@ -484,7 +484,7 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 
 ---
 
-## 📝 **TODO / Mejoras Futuras**
+## **TODO / Mejoras Futuras**
 
 - [ ] Implementar ensemble stacking (XGB + LGBM + CatBoost)
 - [ ] Agregar calibración de probabilidades (Platt scaling)
@@ -499,42 +499,25 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 
 ---
 
-## 👨‍💻 **Autor**
+## **Autores**
 
-**Tu Nombre**
-- Email: tu.email@example.com
-- GitHub: [@tu-usuario](https://github.com/tu-usuario)
-- LinkedIn: [Tu Perfil](https://linkedin.com/in/tu-perfil)
+**David Leobardo Pérez Cruz**
+**Melissa Asharet Arano Bejarano**
+**Mariano Josué Ahuatzin Pichardo**
 
----
-
-## 📄 **Licencia**
-
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
 
 ---
 
-## 🙏 **Agradecimientos**
+## **Agradecimientos**
 
 - **CERN/ATLAS** por los datos simulados
-- **XGBoost Team** por la excelente herramienta
+- **IIMAS** Por la excelente calidad educativa
 - **Optuna** por la optimización bayesiana eficiente
-- **Comunidad de ML en Física de Partículas**
 
 ---
 
-## 📞 **Soporte**
 
-Si encuentras algún problema o tienes preguntas:
-
-1. Revisa la sección [Troubleshooting](#troubleshooting)
-2. Busca en [Issues](https://github.com/tu-usuario/Higgs/issues)
-3. Abre un nuevo Issue con detalles del problema
-4. Contacta al autor por email
-
----
-
-**⭐ Si este proyecto te fue útil, considera darle una estrella en GitHub!**
+**Si este proyecto te fue útil, considera darle una estrella en GitHub!**
 
 ---
 

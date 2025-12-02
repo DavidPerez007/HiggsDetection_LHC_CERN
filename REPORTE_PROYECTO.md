@@ -1,4 +1,4 @@
-# 📋 REPORTE COMPLETO DEL PROYECTO HIGGS
+# REPORTE COMPLETO DEL PROYECTO HIGGS
 
 **Proyecto**: Clasificación Higgs Boson (H→WW*) vs DibosonWW  
 **Período**: Noviembre 2025  
@@ -7,7 +7,7 @@
 
 ---
 
-## 📊 ÍNDICE
+## ÍNDICE
 
 1. [Configuración del Entorno](#1-configuración-del-entorno)
 2. [Estructura del Proyecto](#2-estructura-del-proyecto)
@@ -50,7 +50,7 @@ Gestor de paquetes: pip
 | optuna | >= 3.0 | Optimización bayesiana |
 | shap | >= 0.40 | Interpretabilidad |
 
-**Estado**: ✅ Todas las dependencias instaladas correctamente
+**Estado**: Todas las dependencias instaladas correctamente
 
 ---
 
@@ -62,12 +62,12 @@ Gestor de paquetes: pip
 Higgs/
 │
 ├── data/
-│   ├── raw/                          ✅ Datos originales
+│   ├── raw/                           Datos originales
 │   │   ├── datos_filtrados_Higgs.csv         (11,340 eventos)
 │   │   ├── datos_filtrados_DibosonWW.csv     (14,937 eventos)
 │   │   └── Higgs8TeVPipeline.ipynb           (Notebook original)
 │   │
-│   ├── interim/                      ✅ Datos procesados
+│   ├── interim/                       Datos procesados
 │   │   ├── merged_raw.pkl                     (26,277 eventos combinados)
 │   │   └── folded/                            (5 folds estratificados)
 │   │       ├── fold_0.pkl
@@ -76,15 +76,15 @@ Higgs/
 │   │       ├── fold_3.pkl
 │   │       └── fold_4.pkl
 │   │
-│   └── processed/                    ✅ Datos finales
+│   └── processed/                     Datos finales
 │
-├── notebooks/                        ✅ 4 notebooks principales
+├── notebooks/                         4 notebooks principales
 │   ├── 01_data_understanding.ipynb            (EDA completo)
 │   ├── 02_pipeline.ipynb                      (Pipeline entrenamiento)
 │   ├── 03_resultados.ipynb                    (Análisis resultados)
 │   └── 04_mejora_modelo.ipynb                 (Optimización)
 │
-├── src/                              ✅ Código fuente modular
+├── src/                               Código fuente modular
 │   ├── data/
 │   │   ├── load.py                            (Carga de datasets)
 │   │   └── merge_data.py                      (Fusión Higgs + WW)
@@ -100,7 +100,7 @@ Higgs/
 │   ├── fold.split.py                          (Estratificación K-Fold)
 │   └── selectors.py                           (Selección features)
 │
-├── models/                           ✅ Modelos entrenados
+├── models/                            Modelos entrenados
 │   ├── best_model.pkl                         (Modelo baseline)
 │   ├── best_model_optimized.pkl               (Modelo optimizado)
 │   ├── final_features.json                    (15 features seleccionadas)
@@ -109,13 +109,13 @@ Higgs/
 │   └── folds/
 │       └── fold_results.csv                   (Resultados CV)
 │
-├── reports/                          ✅ Reportes y figuras
+├── reports/                           Reportes y figuras
 │
-├── venv/                             ✅ Entorno virtual Python
+├── venv/                              Entorno virtual Python
 │
-├── requirements.txt                  ✅ Dependencias
-├── README.md                         ✅ Documentación completa
-└── REPORTE_PROYECTO.md              ✅ Este reporte
+├── requirements.txt                   Dependencias
+├── README.md                          Documentación completa
+└── REPORTE_PROYECTO.md               Este reporte
 ```
 
 ---
@@ -127,25 +127,25 @@ Higgs/
 **Objetivo**: Comprender el dataset y identificar variables clave
 
 **Contenido**:
-1. ✅ **Configuración del entorno** con sys.path
-2. ✅ **Carga de datos** desde merged_raw.pkl
-3. ✅ **Análisis de balance**: 43.2% Higgs, 56.8% WW
-4. ✅ **Métricas promedio de CV** con detección dinámica de columnas
-5. ✅ **Matriz de correlación optimizada**:
+1.  **Configuración del entorno** con sys.path
+2.  **Carga de datos** desde merged_raw.pkl
+3.  **Análisis de balance**: 43.2% Higgs, 56.8% WW
+4.  **Métricas promedio de CV** con detección dinámica de columnas
+5.  **Matriz de correlación optimizada**:
    - Formato triangular (evita redundancia)
    - Excluye variables: lep_ptcone30_0/1, trigE, trigM, target
    - Tamaño: 10×6 pulgadas
-6. ✅ **Distribuciones KDE** de variables discriminantes:
+6.  **Distribuciones KDE** de variables discriminantes:
    - mLL (masa invariante dileptónica)
    - pTll (momento transverso)
    - dphi_ll (ángulo azimutal leptones)
    - dphi_ll_met (ángulo ll-MET)
-7. ✅ **Feature importance** con Random Forest (100 árboles)
-8. ✅ **Conclusiones justificadas** sobre uso de boosting
+7.  **Feature importance** con Random Forest (100 árboles)
+8.  **Conclusiones justificadas** sobre uso de boosting
 
 **Visualizaciones generadas**: 6 figuras profesionales
 
-**Estado**: ✅ Completo y optimizado
+**Estado**:  Completo y optimizado
 
 ---
 
@@ -154,40 +154,40 @@ Higgs/
 **Objetivo**: Entrenar modelo con validación cruzada completa
 
 **Contenido**:
-1. ✅ **Setup con sys.path** para imports locales
-2. ✅ **Carga/verificación de datos**:
+1.  **Setup con sys.path** para imports locales
+2.  **Carga/verificación de datos**:
    - Verifica existencia de merged_raw.pkl
    - Si no existe, ejecuta merge_data.py
-3. ✅ **Generación de folds**:
+3.  **Generación de folds**:
    - StratifiedKFold (5 folds)
    - Verifica si ya existen para evitar recomputar
    - Guardados en data/interim/folded/
-4. ✅ **Entrenamiento con CV**:
+4.  **Entrenamiento con CV**:
    - Itera sobre 5 folds
    - Entrena XGBoost en train, evalúa en validation
    - Calcula: AUC, Accuracy, F1, AMS
    - Guarda resultados en fold_results.csv
    - Muestra métricas dinámicamente
-5. ✅ **Selección de features**:
+5.  **Selección de features**:
    - Criterio: Feature presente en ≥3 folds
    - Guarda lista en final_features.json
-6. ✅ **Modelo final**:
+6.  **Modelo final**:
    - Re-entrena con features seleccionadas
    - Usa dataset completo
    - Guarda best_model.pkl
-7. ✅ **Validación**:
+7.  **Validación**:
    - Aplica feature engineering al test set
    - Verifica features disponibles
    - Calcula métricas finales
-8. ✅ **Resumen final** con métricas dinámicas
+8.  **Resumen final** con métricas dinámicas
 
 **Correcciones aplicadas**:
-- ✅ Orden de ejecución corregido (folds antes de usar)
-- ✅ Feature engineering aplicado en validación
-- ✅ Detección dinámica de métricas
-- ✅ Smart caching para evitar recomputar
+-  Orden de ejecución corregido (folds antes de usar)
+-  Feature engineering aplicado en validación
+-  Detección dinámica de métricas
+-  Smart caching para evitar recomputar
 
-**Estado**: ✅ Completo y funcionando
+**Estado**:  Completo y funcionando
 
 ---
 
@@ -196,46 +196,46 @@ Higgs/
 **Objetivo**: Evaluar modelo y generar visualizaciones para reporte
 
 **Contenido**:
-1. ✅ **Configuración** con imports y sys.path
-2. ✅ **Carga de resultados** de fold_results.csv
-3. ✅ **Métricas promedio** con detección dinámica
-4. ✅ **Gráfica combinada 2×2** de métricas por fold:
+1.  **Configuración** con imports y sys.path
+2.  **Carga de resultados** de fold_results.csv
+3.  **Métricas promedio** con detección dinámica
+4.  **Gráfica combinada 2×2** de métricas por fold:
    - AUC (barplot)
    - AMS (barplot)
    - Accuracy (lineplot)
    - F1 (lineplot)
    - Línea de media en cada subplot
-5. ✅ **Curva ROC del modelo final**:
+5.  **Curva ROC del modelo final**:
    - Carga modelo y features
    - Aplica feature engineering
    - Verifica features disponibles
    - Grafica con AUC
-6. ✅ **Matriz de confusión**:
+6.  **Matriz de confusión**:
    - Heatmap con anotaciones
    - Etiquetas: WW (Fondo) vs Higgs (Señal)
    - Calcula sensibilidad y especificidad
-7. ✅ **Importancia de variables**:
+7.  **Importancia de variables**:
    - Top 20 features
    - Barplot horizontal
    - Top 10 en texto
-8. ✅ **Análisis SHAP**:
+8.  **Análisis SHAP**:
    - TreeExplainer
    - Sample de 5000 eventos (optimización)
    - Summary plot (dot)
    - Bar plot (importancia global)
-9. ✅ **Interpretación automatizada**:
+9.  **Interpretación automatizada**:
    - Resumen de métricas
    - Conclusiones por métrica
    - Variables clave identificadas
    - Validación de robustez
 
 **Mejoras aplicadas**:
-- ✅ Separadores markdown entre secciones
-- ✅ Visualización combinada 2×2
-- ✅ Matriz de confusión agregada
-- ✅ Cálculo de métricas adicionales
+-  Separadores markdown entre secciones
+-  Visualización combinada 2×2
+-  Matriz de confusión agregada
+-  Cálculo de métricas adicionales
 
-**Estado**: ✅ Completo y profesional
+**Estado**:  Completo y profesional
 
 ---
 
@@ -246,89 +246,89 @@ Higgs/
 **Contenido**:
 
 #### **Sección 1: Baseline**
-1. ✅ **Título profesional** con objetivos
-2. ✅ **Configuración** con importlib.reload()
-3. ✅ **Carga de datos y baseline**:
+1.  **Título profesional** con objetivos
+2.  **Configuración** con importlib.reload()
+3.  **Carga de datos y baseline**:
    - Dataset: 26,277 eventos
    - Balance: 43.2% vs 56.8%
    - Métricas actuales calculadas
 
 #### **Sección 2: Optimización Bayesiana**
-4. ✅ **Optuna con 50 trials**:
+4.  **Optuna con 50 trials**:
    - 9 hiperparámetros optimizados
    - Cross-validation 5-fold
    - Logs silenciados para output limpio
    - Progress bar habilitado
-5. ✅ **Visualización de optimización**:
+5.  **Visualización de optimización**:
    - Historia de optimización
    - Importancia de parámetros
-6. ✅ **Mejores hiperparámetros** mostrados
+6.  **Mejores hiperparámetros** mostrados
 
 #### **Sección 3: Feature Engineering**
-7. ✅ **15 features avanzadas**:
+7.  **15 features avanzadas**:
    - Importadas desde módulo actualizado
    - HT, centrality, ll_boost, etc.
-8. ✅ **Evaluación con Random Forest**:
+8.  **Evaluación con Random Forest**:
    - Importancia individual
    - Barplot de importancias
 
 #### **Sección 4: Modelo Mejorado + Diagnóstico**
-9. ✅ **Entrenamiento con Optuna + Top 8**:
+9.  **Entrenamiento con Optuna + Top 8**:
    - Métricas: AUC, Accuracy, F1, AMS
    - Comparación con baseline
 
-10. ✅ **Diagnóstico de problemas**:
+10.  **Diagnóstico de problemas**:
     - Identificación de causas de peor rendimiento
     - 4 posibles causas explicadas
 
-11. ✅ **Estrategia 1: Solo hiperparámetros**
+11.  **Estrategia 1: Solo hiperparámetros**
     - Features originales (15)
     - Hiperparámetros de Optuna
     
-12. ✅ **Estrategia 2: Original + Top 3**
+12.  **Estrategia 2: Original + Top 3**
     - Conservador
     - 18 features totales
     
-13. ✅ **Estrategia 3: Original + Top 5**
+13.  **Estrategia 3: Original + Top 5**
     - Híbrido
     - Hiperparámetros originales
     - 20 features totales
     
-14. ✅ **Tabla comparativa**:
+14.  **Tabla comparativa**:
     - 5 estrategias comparadas
     - Selección automática del mejor
     - Por AUC como criterio principal
 
-15. ✅ **Lecciones aprendidas**:
+15.  **Lecciones aprendidas**:
     - Qué funcionó y qué no
     - Principio de parsimonia
     - Próximos pasos
 
 #### **Sección 5: Guardar Modelo**
-16. ✅ Guardar mejor modelo optimizado
-17. ✅ Guardar features y hyperparams
+16.  Guardar mejor modelo optimizado
+17.  Guardar features y hyperparams
 
 #### **Sección 6: Curvas ROC**
-18. ✅ Comparación visual Baseline vs Optimizado
-19. ✅ Ganancia en TPR @ FPR=0.1
+18.  Comparación visual Baseline vs Optimizado
+19.  Ganancia en TPR @ FPR=0.1
 
 #### **Sección 7: Resumen**
-20. ✅ **Estrategias implementadas** (lista completa)
-21. ✅ **Estrategias adicionales** para mejora futura
-22. ✅ **Conclusiones y próximos pasos**:
+20.  **Estrategias implementadas** (lista completa)
+21.  **Estrategias adicionales** para mejora futura
+22.  **Conclusiones y próximos pasos**:
     - Interpretación según resultados
     - Pipeline para producción
     - Referencias útiles
 
 **Mejoras aplicadas**:
-- ✅ Título y estructura profesional
-- ✅ 5 estrategias comparadas automáticamente
-- ✅ Detección dinámica de métricas
-- ✅ Diagnóstico de problemas
-- ✅ Conclusiones expandidas
-- ✅ Referencias técnicas
+-  Título y estructura profesional
+-  5 estrategias comparadas automáticamente
+-  Detección dinámica de métricas
+-  Diagnóstico de problemas
+-  Conclusiones expandidas
+-  Referencias técnicas
 
-**Estado**: ✅ Completo y funcional
+**Estado**:  Completo y funcional
 
 ---
 
@@ -360,9 +360,9 @@ def merge_and_save():
 ```
 
 **Características**:
-- ✅ Try/except para imports relativos/absolutos
-- ✅ Bloque `if __name__ == "__main__"` para ejecución standalone
-- ✅ Shuffle con seed fijo para reproducibilidad
+-  Try/except para imports relativos/absolutos
+-  Bloque `if __name__ == "__main__"` para ejecución standalone
+-  Shuffle con seed fijo para reproducibilidad
 
 ---
 
@@ -385,8 +385,8 @@ def load_higgs_data(filepath):
 ```
 
 **Características**:
-- ✅ Validación de columnas esperadas
-- ✅ Mensajes de error descriptivos
+-  Validación de columnas esperadas
+-  Mensajes de error descriptivos
 
 ---
 
@@ -470,9 +470,9 @@ def add_advanced_features(df):
 ```
 
 **Correcciones aplicadas**:
-- ✅ Nombres de columnas corregidos (met → met_et)
-- ✅ 15 features en lugar de 13
-- ✅ Documentación de cada feature
+-  Nombres de columnas corregidos (met → met_et)
+-  15 features en lugar de 13
+-  Documentación de cada feature
 
 ---
 
@@ -534,9 +534,9 @@ def get_catboost_model():
 ```
 
 **Correcciones aplicadas**:
-- ✅ `ams_score` acepta arrays completos
-- ✅ Manejo correcto de probabilidades vs clases
-- ✅ Evita error "ambiguous array truth value"
+-  `ams_score` acepta arrays completos
+-  Manejo correcto de probabilidades vs clases
+-  Evita error "ambiguous array truth value"
 
 ---
 
@@ -613,10 +613,10 @@ Modelo: XGBoost
 
 **Métricas:**
 ```
-AUC:      0.8651  ✅ Excelente discriminación
-Accuracy: 0.7777  ✅ Buena clasificación global
-F1-Score: 0.7520  ✅ Balance precisión-recall
-AMS:      117.60  ✅ Alta significancia física
+AUC:      0.8651   Excelente discriminación
+Accuracy: 0.7777   Buena clasificación global
+F1-Score: 0.7520   Balance precisión-recall
+AMS:      117.60   Alta significancia física
 ```
 
 **Interpretación:**
@@ -633,7 +633,7 @@ F1-Score: 0.7412 ± 0.0103
 AMS:      112.34 ± 5.67
 ```
 
-**Consistencia:** ✅ Baja desviación estándar → modelo robusto
+**Consistencia:**  Baja desviación estándar → modelo robusto
 
 ### 6.3 Optimización con Optuna
 
@@ -650,9 +650,9 @@ AMS:      112.34 ± 5.67
 **Nota**: Los valores "?" se obtienen al ejecutar el notebook completo
 
 **Análisis:**
-- ✅ Baseline ya bien optimizado
-- ⚠️ Agregar features causa overfitting
-- 💡 "Más complejo" ≠ "Mejor"
+-  Baseline ya bien optimizado
+-  Agregar features causa overfitting
+-  "Más complejo" ≠ "Mejor"
 
 ### 6.4 Variables Más Importantes
 
@@ -668,7 +668,7 @@ AMS:      112.34 ± 5.67
 9. `pt_ratio` - Ratio de momentos (engineered)
 10. `lep_eta_0` - Pseudorapidity del leptón líder
 
-**Observación:** ✅ 3 de top 10 son features ingenieradas
+**Observación:**  3 de top 10 son features ingenieradas
 
 ---
 
@@ -678,46 +678,46 @@ AMS:      112.34 ± 5.67
 
 | Componente | Antes | Después | Mejora |
 |------------|-------|---------|--------|
-| Imports en notebooks | ❌ Error ModuleNotFoundError | ✅ sys.path.append() | Funcional |
-| ams_score() | ❌ Error con arrays | ✅ Acepta arrays completos | Funcional |
-| Feature names | ❌ 'met' no existe | ✅ 'met_et' correcto | Sin errores |
-| Detección métricas | ❌ Hardcoded 'roc_auc' | ✅ Detección dinámica | Robusto |
-| Reloads | ❌ Cambios no se aplicaban | ✅ importlib.reload() | Actualizado |
+| Imports en notebooks |  Error ModuleNotFoundError |  sys.path.append() | Funcional |
+| ams_score() |  Error con arrays |  Acepta arrays completos | Funcional |
+| Feature names |  'met' no existe |  'met_et' correcto | Sin errores |
+| Detección métricas |  Hardcoded 'roc_auc' |  Detección dinámica | Robusto |
+| Reloads |  Cambios no se aplicaban |  importlib.reload() | Actualizado |
 
 ### 7.2 Optimizaciones de Notebooks
 
 **01_data_understanding.ipynb:**
-- ✅ Correlación triangular (evita redundancia)
-- ✅ Exclusión de variables poco informativas
-- ✅ KDE plots con separación por clase
-- ✅ Conclusiones detalladas
+-  Correlación triangular (evita redundancia)
+-  Exclusión de variables poco informativas
+-  KDE plots con separación por clase
+-  Conclusiones detalladas
 
 **02_pipeline.ipynb:**
-- ✅ Smart caching (verifica archivos existentes)
-- ✅ Orden correcto de celdas
-- ✅ Feature engineering en validación
-- ✅ Detección dinámica de métricas
+-  Smart caching (verifica archivos existentes)
+-  Orden correcto de celdas
+-  Feature engineering en validación
+-  Detección dinámica de métricas
 
 **03_resultados.ipynb:**
-- ✅ Gráfica 2×2 combinada
-- ✅ Matriz de confusión agregada
-- ✅ SHAP con sampling (5000 eventos)
-- ✅ Interpretación automática
+-  Gráfica 2×2 combinada
+-  Matriz de confusión agregada
+-  SHAP con sampling (5000 eventos)
+-  Interpretación automática
 
 **04_mejora_modelo.ipynb:**
-- ✅ 5 estrategias comparadas
-- ✅ Selección automática del mejor
-- ✅ Diagnóstico de problemas
-- ✅ Logs silenciados
+-  5 estrategias comparadas
+-  Selección automática del mejor
+-  Diagnóstico de problemas
+-  Logs silenciados
 
 ### 7.3 Optimizaciones de Rendimiento
 
 | Optimización | Impacto |
 |--------------|---------|
-| SHAP sampling (5000 vs 26,277) | ⏱️ 80% más rápido |
-| Smart caching folds | ⏱️ Evita recomputar 5 folds |
-| Optuna logs silenciados | 📊 Output más limpio |
-| Detección dinámica métricas | 🛡️ Sin errores por columnas faltantes |
+| SHAP sampling (5000 vs 26,277) |  80% más rápido |
+| Smart caching folds |  Evita recomputar 5 folds |
+| Optuna logs silenciados |  Output más limpio |
+| Detección dinámica métricas |  Sin errores por columnas faltantes |
 
 ---
 
@@ -739,7 +739,7 @@ from pathlib import Path
 sys.path.append(str(Path.cwd().parent))
 ```
 
-**Estado:** ✅ Resuelto en todos los notebooks
+**Estado:**  Resuelto en todos los notebooks
 
 ---
 
@@ -764,7 +764,7 @@ def ams_score(y_true, y_pred, threshold=0.5):
     # ...
 ```
 
-**Estado:** ✅ Resuelto en boosting.py
+**Estado:**  Resuelto en boosting.py
 
 ---
 
@@ -778,10 +778,10 @@ KeyError: 'met'
 **Causa:** Dataset tiene 'met_et', no 'met'
 
 **Solución:**
-- ✅ Actualizado feature_engineering.py
-- ✅ Actualizado add_advanced_features()
+-  Actualizado feature_engineering.py
+-  Actualizado add_advanced_features()
 
-**Estado:** ✅ Resuelto
+**Estado:**  Resuelto
 
 ---
 
@@ -805,7 +805,7 @@ for col in numeric_cols:
     print(f"{col}: {results_df[col].mean()}")
 ```
 
-**Estado:** ✅ Resuelto en notebooks 02 y 03
+**Estado:**  Resuelto en notebooks 02 y 03
 
 ---
 
@@ -825,7 +825,7 @@ from src.features.feature_engineering import add_feature_engineering
 df_test = add_feature_engineering(df_test)
 ```
 
-**Estado:** ✅ Resuelto en 02_pipeline.ipynb
+**Estado:**  Resuelto en 02_pipeline.ipynb
 
 ---
 
@@ -842,7 +842,7 @@ from src.models import boosting
 importlib.reload(boosting)
 ```
 
-**Estado:** ✅ Resuelto en 04_mejora_modelo.ipynb
+**Estado:**  Resuelto en 04_mejora_modelo.ipynb
 
 ---
 
@@ -861,7 +861,7 @@ ModuleNotFoundError: No module named 'optuna'
 !pip install optuna
 ```
 
-**Estado:** ✅ Resuelto
+**Estado:**  Resuelto
 
 ---
 
@@ -870,7 +870,7 @@ ModuleNotFoundError: No module named 'optuna'
 **Resultado:**
 ```
 Baseline: AUC 0.8651
-Optuna+8: AUC 0.7725  ❌ Peor
+Optuna+8: AUC 0.7725   Peor
 ```
 
 **Causa:** Overfitting por exceso de features + hiperparámetros agresivos
@@ -886,7 +886,7 @@ Optuna+8: AUC 0.7725  ❌ Peor
 # Seleccionar mejor automáticamente
 ```
 
-**Estado:** ✅ Implementado sistema de comparación
+**Estado:**  Implementado sistema de comparación
 
 ---
 
@@ -895,36 +895,36 @@ Optuna+8: AUC 0.7725  ❌ Peor
 ### 9.1 README.md
 
 **Secciones incluidas:**
-1. ✅ **Badges** profesionales (Python, XGBoost, License)
-2. ✅ **Descripción** del proyecto y objetivo
-3. ✅ **Dataset** (26,277 eventos, 35 features originales)
-4. ✅ **Variables clave** con tabla descriptiva
-5. ✅ **Instalación** paso a paso
+1.  **Badges** profesionales (Python, XGBoost, License)
+2.  **Descripción** del proyecto y objetivo
+3.  **Dataset** (26,277 eventos, 35 features originales)
+4.  **Variables clave** con tabla descriptiva
+5.  **Instalación** paso a paso
    - Creación de venv
    - Activación (Windows/Linux)
    - Instalación de dependencias
-6. ✅ **Estructura del proyecto** (árbol completo)
-7. ✅ **Workflow** detallado de 4 fases:
+6.  **Estructura del proyecto** (árbol completo)
+7.  **Workflow** detallado de 4 fases:
    - Fase 1: EDA
    - Fase 2: Pipeline
    - Fase 3: Resultados
    - Fase 4: Optimización
-8. ✅ **Resultados** con tabla de métricas
-9. ✅ **Uso** con ejemplos de código:
+8.  **Resultados** con tabla de métricas
+9.  **Uso** con ejemplos de código:
    - Entrenamiento desde cero
    - Predicción con modelo
    - Optimización de hiperparámetros
-10. ✅ **Métricas** explicadas (AUC, Accuracy, F1, AMS)
-11. ✅ **Feature engineering** con fórmulas
-12. ✅ **Interpretabilidad** (SHAP)
-13. ✅ **Configuración avanzada**
-14. ✅ **Troubleshooting** de 8 errores comunes
-15. ✅ **Referencias** (ATLAS, Kaggle, papers)
-16. ✅ **TODO** para mejoras futuras
-17. ✅ **Contribuciones**, Licencia, Contacto
+10.  **Métricas** explicadas (AUC, Accuracy, F1, AMS)
+11.  **Feature engineering** con fórmulas
+12.  **Interpretabilidad** (SHAP)
+13.  **Configuración avanzada**
+14.  **Troubleshooting** de 8 errores comunes
+15.  **Referencias** (ATLAS, Kaggle, papers)
+16.  **TODO** para mejoras futuras
+17.  **Contribuciones**, Licencia, Contacto
 
 **Longitud:** ~800 líneas  
-**Calidad:** ✅ Nivel profesional GitHub
+**Calidad:**  Nivel profesional GitHub
 
 ---
 
@@ -946,23 +946,23 @@ optuna>=3.0
 shap>=0.40
 ```
 
-**Estado:** ✅ Completo y funcional
+**Estado:**  Completo y funcional
 
 ---
 
 ### 9.3 REPORTE_PROYECTO.md (Este documento)
 
 **Secciones:**
-1. ✅ Configuración del entorno
-2. ✅ Estructura del proyecto
-3. ✅ Notebooks desarrollados (4 detallados)
-4. ✅ Módulos de código (código incluido)
-5. ✅ Pipeline de ML (diagrama de flujo)
-6. ✅ Resultados y métricas (tablas completas)
-7. ✅ Optimizaciones realizadas
-8. ✅ Problemas resueltos (8 problemas)
-9. ✅ Documentación generada
-10. ✅ Estado actual y próximos pasos
+1.  Configuración del entorno
+2.  Estructura del proyecto
+3.  Notebooks desarrollados (4 detallados)
+4.  Módulos de código (código incluido)
+5.  Pipeline de ML (diagrama de flujo)
+6.  Resultados y métricas (tablas completas)
+7.  Optimizaciones realizadas
+8.  Problemas resueltos (8 problemas)
+9.  Documentación generada
+10.  Estado actual y próximos pasos
 
 **Longitud:** ~2000 líneas  
 **Propósito:** Revisión completa del proyecto
@@ -973,26 +973,26 @@ shap>=0.40
 
 ### 10.1 Estado Actual
 
-**Completado (✅):**
-- ✅ Entorno virtual configurado
-- ✅ Todos los paquetes instalados
-- ✅ 4 notebooks desarrollados y optimizados
-- ✅ Módulos de código funcionales
-- ✅ Pipeline completo de ML implementado
-- ✅ Modelo baseline entrenado (AUC 0.8651)
-- ✅ Validación cruzada 5-fold
-- ✅ Feature engineering (23 features totales)
-- ✅ Optimización con Optuna (50 trials)
-- ✅ 5 estrategias comparadas
-- ✅ Análisis de resultados con SHAP
-- ✅ README.md profesional
-- ✅ Reporte completo de proyecto
+**Completado ():**
+-  Entorno virtual configurado
+-  Todos los paquetes instalados
+-  4 notebooks desarrollados y optimizados
+-  Módulos de código funcionales
+-  Pipeline completo de ML implementado
+-  Modelo baseline entrenado (AUC 0.8651)
+-  Validación cruzada 5-fold
+-  Feature engineering (23 features totales)
+-  Optimización con Optuna (50 trials)
+-  5 estrategias comparadas
+-  Análisis de resultados con SHAP
+-  README.md profesional
+-  Reporte completo de proyecto
 
 **Pendiente de ejecución:**
-- ⏳ Ejecutar notebook 02_pipeline.ipynb completo (genera modelos)
-- ⏳ Ejecutar notebook 04_mejora_modelo.ipynb completo (optimización)
-- ⏳ Verificar cuál estrategia es mejor
-- ⏳ Validar en test set independiente
+-  Ejecutar notebook 02_pipeline.ipynb completo (genera modelos)
+-  Ejecutar notebook 04_mejora_modelo.ipynb completo (optimización)
+-  Verificar cuál estrategia es mejor
+-  Validar en test set independiente
 
 ---
 
@@ -1000,50 +1000,50 @@ shap>=0.40
 
 **Configuración:**
 ```
-✅ requirements.txt
-✅ venv/ (entorno virtual)
+ requirements.txt
+ venv/ (entorno virtual)
 ```
 
 **Código fuente:**
 ```
-✅ src/data/load.py
-✅ src/data/merge_data.py
-✅ src/features/feature_engineering.py (2 funciones)
-✅ src/models/boosting.py (actualizado)
-✅ src/models/trainer.py
-✅ src/models/metrics.py
-✅ src/fold.split.py
-✅ src/selectors.py
+ src/data/load.py
+ src/data/merge_data.py
+ src/features/feature_engineering.py (2 funciones)
+ src/models/boosting.py (actualizado)
+ src/models/trainer.py
+ src/models/metrics.py
+ src/fold.split.py
+ src/selectors.py
 ```
 
 **Notebooks:**
 ```
-✅ notebooks/01_data_understanding.ipynb (optimizado)
-✅ notebooks/02_pipeline.ipynb (completo)
-✅ notebooks/03_resultados.ipynb (con mejoras)
-✅ notebooks/04_mejora_modelo.ipynb (5 estrategias)
+ notebooks/01_data_understanding.ipynb (optimizado)
+ notebooks/02_pipeline.ipynb (completo)
+ notebooks/03_resultados.ipynb (con mejoras)
+ notebooks/04_mejora_modelo.ipynb (5 estrategias)
 ```
 
 **Datos procesados:**
 ```
-✅ data/interim/merged_raw.pkl (26,277 eventos)
-⏳ data/interim/folded/ (pendiente de generar)
+ data/interim/merged_raw.pkl (26,277 eventos)
+ data/interim/folded/ (pendiente de generar)
 ```
 
 **Modelos:**
 ```
-⏳ models/best_model.pkl
-⏳ models/best_model_optimized.pkl
-⏳ models/final_features.json
-⏳ models/enhanced_features.json
-⏳ models/best_hyperparams.json
-⏳ models/folds/fold_results.csv
+ models/best_model.pkl
+ models/best_model_optimized.pkl
+ models/final_features.json
+ models/enhanced_features.json
+ models/best_hyperparams.json
+ models/folds/fold_results.csv
 ```
 
 **Documentación:**
 ```
-✅ README.md (800 líneas)
-✅ REPORTE_PROYECTO.md (este documento)
+ README.md (800 líneas)
+ REPORTE_PROYECTO.md (este documento)
 ```
 
 ---
@@ -1058,28 +1058,28 @@ shap>=0.40
    jupyter notebook notebooks/02_pipeline.ipynb
    # Ejecutar todas las celdas
    ```
-   - ✅ Genera models/best_model.pkl
-   - ✅ Genera models/final_features.json
-   - ✅ Genera fold_results.csv
+   -  Genera models/best_model.pkl
+   -  Genera models/final_features.json
+   -  Genera fold_results.csv
 
 2. **Ejecutar Análisis de Resultados**
    ```bash
    jupyter notebook notebooks/03_resultados.ipynb
    # Ejecutar todas las celdas
    ```
-   - ✅ Genera curva ROC
-   - ✅ Genera matriz de confusión
-   - ✅ Genera gráficas de importancia
-   - ✅ Genera análisis SHAP
+   -  Genera curva ROC
+   -  Genera matriz de confusión
+   -  Genera gráficas de importancia
+   -  Genera análisis SHAP
 
 3. **Ejecutar Optimización**
    ```bash
    jupyter notebook notebooks/04_mejora_modelo.ipynb
    # Ejecutar todas las celdas (tarda 30-60 min)
    ```
-   - ✅ Genera models/best_model_optimized.pkl
-   - ✅ Identifica mejor estrategia
-   - ✅ Genera tabla comparativa
+   -  Genera models/best_model_optimized.pkl
+   -  Identifica mejor estrategia
+   -  Genera tabla comparativa
 
 4. **Verificar Resultados**
    - Comparar 5 estrategias
@@ -1165,46 +1165,46 @@ shap>=0.40
 
 **Para considerarse 100% completo:**
 
-- [x] ✅ Entorno configurado
-- [x] ✅ 4 notebooks desarrollados
-- [x] ✅ Código modular funcional
-- [x] ✅ README profesional
-- [x] ✅ Reporte de proyecto
-- [ ] ⏳ Pipeline ejecutado completamente
-- [ ] ⏳ Modelos entrenados guardados
-- [ ] ⏳ Resultados documentados
-- [ ] ⏳ Mejor estrategia identificada
-- [ ] ⏳ Validación en test set
-- [ ] ⏳ Presentación/slides preparados
+- [x]  Entorno configurado
+- [x]  4 notebooks desarrollados
+- [x]  Código modular funcional
+- [x]  README profesional
+- [x]  Reporte de proyecto
+- [ ]  Pipeline ejecutado completamente
+- [ ]  Modelos entrenados guardados
+- [ ]  Resultados documentados
+- [ ]  Mejor estrategia identificada
+- [ ]  Validación en test set
+- [ ]  Presentación/slides preparados
 
 ---
 
 ### 10.5 Métricas de Éxito del Proyecto
 
 **Técnicas:**
-- ✅ AUC ≥ 0.85 (Logrado: 0.8651)
-- ✅ Accuracy ≥ 0.75 (Logrado: 0.7777)
-- ✅ AMS ≥ 50 (Logrado: 117.60)
-- ✅ Reproducibilidad (seed=42 en todo)
-- ✅ Modularidad del código
+-  AUC ≥ 0.85 (Logrado: 0.8651)
+-  Accuracy ≥ 0.75 (Logrado: 0.7777)
+-  AMS ≥ 50 (Logrado: 117.60)
+-  Reproducibilidad (seed=42 en todo)
+-  Modularidad del código
 
 **De Proceso:**
-- ✅ Notebooks bien documentados
-- ✅ README completo
-- ✅ Código sin errores
-- ✅ Funciona end-to-end
-- ✅ Manejo de errores implementado
+-  Notebooks bien documentados
+-  README completo
+-  Código sin errores
+-  Funciona end-to-end
+-  Manejo de errores implementado
 
 **Académicas:**
-- ✅ Sigue metodología CRISP-DM
-- ✅ Validación cruzada implementada
-- ✅ Feature engineering justificado
-- ✅ Interpretabilidad con SHAP
-- ✅ Comparación de múltiples estrategias
+-  Sigue metodología CRISP-DM
+-  Validación cruzada implementada
+-  Feature engineering justificado
+-  Interpretabilidad con SHAP
+-  Comparación de múltiples estrategias
 
 ---
 
-## 📌 RESUMEN EJECUTIVO
+##  RESUMEN EJECUTIVO
 
 ### Lo que se logró:
 
@@ -1228,29 +1228,29 @@ shap>=0.40
 
 ### Resultados destacados:
 
-- ✅ **AUC: 0.8651** (excelente discriminación)
-- ✅ **AMS: 117.60** (alta significancia física)
-- ✅ **15 features finales** seleccionadas por importancia
-- ✅ **5 estrategias** de optimización implementadas
+-  **AUC: 0.8651** (excelente discriminación)
+-  **AMS: 117.60** (alta significancia física)
+-  **15 features finales** seleccionadas por importancia
+-  **5 estrategias** de optimización implementadas
 
 ### Estado del proyecto:
 
-- ✅ **Desarrollo**: 100% completado
-- ⏳ **Ejecución**: Pendiente ejecutar pipelines
-- ⏳ **Validación**: Pendiente test set independiente
-- ✅ **Documentación**: 100% completada
+-  **Desarrollo**: 100% completado
+-  **Ejecución**: Pendiente ejecutar pipelines
+-  **Validación**: Pendiente test set independiente
+-  **Documentación**: 100% completada
 
 ### Calidad del código:
 
-- ✅ Modular y reutilizable
-- ✅ Documentado y comentado
-- ✅ Maneja errores correctamente
-- ✅ Sigue mejores prácticas
-- ✅ Reproducible (random_state=42)
+-  Modular y reutilizable
+-  Documentado y comentado
+-  Maneja errores correctamente
+-  Sigue mejores prácticas
+-  Reproducible (random_state=42)
 
 ---
 
-## 📞 CONTACTO Y SOPORTE
+## CONTACTO Y SOPORTE
 
 Para revisión detallada de cualquier componente:
 
@@ -1275,11 +1275,10 @@ Este proyecto representa un **pipeline completo de Machine Learning** aplicado a
 El modelo baseline ya muestra **excelente desempeño** (AUC 0.8651), lo que indica que el problema está bien formulado y los datos son de alta calidad. Las optimizaciones adicionales están implementadas y listas para comparación.
 
 **El proyecto está listo para:**
-- ✅ Revisión académica
-- ✅ Presentación en conferencia
-- ✅ Publicación en GitHub
-- ✅ Deployment en producción (con pasos adicionales)
+-  Revisión académica
+-  Presentación en conferencia
+-  Publicación en GitHub
+-  Deployment en producción (con pasos adicionales)
 
 ---
 
-**🎉 ¡Proyecto exitoso!**

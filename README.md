@@ -502,8 +502,11 @@ study.optimize(objective, n_trials=100)  # En lugar de 50
 ## **Autores**
 
 **David Leobardo Pérez Cruz**
+**Email:**: davidpcleo@gmail.com
 **Melissa Asharet Arano Bejarano**
+**Email:**: asharet.b@gmail.com
 **Mariano Josué Ahuatzin Pichardo**
+**Email:** marianoaupifis@ciencias.unma.mx
 
 
 ---
